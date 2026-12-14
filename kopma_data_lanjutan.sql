@@ -34,7 +34,7 @@ INSERT INTO barang (kode_barang, nama_barang, kategori_barang, harga_jual_barang
   ('MKN-001', 'Roti Cokelat', 'makanan', 5000.00, 6, 10),
   ('MKN-002', 'Biskuit Gandum', 'makanan', 7500.00, 30, 10),
   ('MKN-003', 'Keripik Singkong', 'makanan', 6000.00, 22, 10),
-  ('MKN-004', 'Cokelat Batang', 'makanan', 10000.00, 14, 8);
+  ('MKN-004', 'Wafer Cokelat', 'makanan', 10000.00, 14, 8);
 
 -- 3. Anggota (12 baris: 10 aktif, 2 nonaktif)
 INSERT INTO anggota (no_anggota, nim_anggota, nama_anggota, prodi_anggota, no_hp_anggota, status_anggota, tgl_daftar_anggota) VALUES
@@ -96,11 +96,11 @@ INSERT INTO penjualan (no_nota_penjualan, tgl_penjualan, id_petugas, id_anggota,
 -- 5. Penjualan Oktober 2026 (36 nota, total omzet kotor Rp507.500,00)
 INSERT INTO penjualan (no_nota_penjualan, tgl_penjualan, id_petugas, id_anggota, bayar_penjualan, persen_diskon_penjualan, poin_didapat, poin_ditukar) VALUES
   ('PJ-2610-0040', '2026-10-01 09:10:00', 1, 1, 20000.00, 5, 1, 0),
-  ('PJ-2610-0041', '2026-10-02 10:30:00', 2, NULL, 15000.00, 0, 0, 0),
+  ('PJ-2610-0041', '2026-10-02 10:30:00', 2, NULL, 20000.00, 0, 0, 0),
   ('PJ-2610-0042', '2026-10-05 08:45:00', 3, 2, 20000.00, 5, 1, 0),
-  ('PJ-2610-0043', '2026-10-07 13:20:00', 1, NULL, 15000.00, 0, 0, 0),
+  ('PJ-2610-0043', '2026-10-07 13:20:00', 1, NULL, 20000.00, 0, 0, 0),
   ('PJ-2610-0044', '2026-10-10 09:50:00', 2, 5, 20000.00, 5, 1, 0),
-  ('PJ-2610-0045', '2026-10-12 14:15:00', 1, NULL, 15000.00, 0, 0, 0),
+  ('PJ-2610-0045', '2026-10-12 14:15:00', 1, NULL, 20000.00, 0, 0, 0),
   ('PJ-2610-0046', '2026-10-15 08:30:00', 3, 6, 20000.00, 5, 1, 0),
   ('PJ-2610-0047', '2026-10-16 10:15:00', 1, 10, 25000.00, 5, 1, 0),
   ('PJ-2610-0048', '2026-10-17 11:20:00', 2, NULL, 20000.00, 0, 0, 0),
@@ -142,7 +142,7 @@ INSERT INTO detail_penjualan (id_penjualan, id_barang, qty_detail_penjualan, har
   (6, 11, 2, 6000.00), (6, 7, 1, 5000.00),
   (7, 1, 3, 4000.00), (7, 2, 2, 6500.00), (7, 6, 1, 4000.00),
   (8, 5, 2, 8500.00),
-  (9, 12, 2, 10000.00),
+  (9, 10, 2, 7500.00), (9, 7, 1, 5000.00),
   (10, 1, 3, 4000.00), (10, 7, 1, 5000.00);
 
 INSERT INTO detail_penjualan (id_penjualan, id_barang, qty_detail_penjualan, harga_satuan_detail_penjualan)
@@ -165,32 +165,27 @@ SELECT id_penjualan, 1, 1, 4000.00 FROM penjualan WHERE id_penjualan BETWEEN 31 
 INSERT INTO detail_penjualan (id_penjualan, id_barang, qty_detail_penjualan, harga_satuan_detail_penjualan) VALUES
   (39, 8, 3, 7000.00);
 
--- 7. Detail Penjualan Oktober (id_penjualan 40..75 -> total Rp507.500,00; ATK-001 naik Rp4.500 mulai nota 46 / 15 Okt)
+-- 7. Detail Penjualan Oktober (id_penjualan 40..75 -> total Rp507.500,00; Roti Cokelat=18, Penghapus=15)
 INSERT INTO detail_penjualan (id_penjualan, id_barang, qty_detail_penjualan, harga_satuan_detail_penjualan)
-SELECT id_penjualan, 1, 2, 4000.00 FROM penjualan WHERE id_penjualan BETWEEN 40 AND 45;
+SELECT id_penjualan, 9, 1, 5000.00 FROM penjualan WHERE id_penjualan BETWEEN 40 AND 57;
 INSERT INTO detail_penjualan (id_penjualan, id_barang, qty_detail_penjualan, harga_satuan_detail_penjualan)
-SELECT id_penjualan, 9, 1, 5000.00 FROM penjualan WHERE id_penjualan BETWEEN 40 AND 45;
-
+SELECT id_penjualan, 4, 1, 2000.00 FROM penjualan WHERE id_penjualan BETWEEN 58 AND 72;
+INSERT INTO detail_penjualan (id_penjualan, id_barang, qty_detail_penjualan, harga_satuan_detail_penjualan)
+SELECT id_penjualan, 2, 1, 6500.00 FROM penjualan WHERE id_penjualan BETWEEN 40 AND 53;
+INSERT INTO detail_penjualan (id_penjualan, id_barang, qty_detail_penjualan, harga_satuan_detail_penjualan)
+SELECT id_penjualan, 8, 1, 7000.00 FROM penjualan WHERE id_penjualan BETWEEN 54 AND 66;
+INSERT INTO detail_penjualan (id_penjualan, id_barang, qty_detail_penjualan, harga_satuan_detail_penjualan)
+SELECT id_penjualan, 1, 1, 4000.00 FROM penjualan WHERE id_penjualan BETWEEN 40 AND 45;
+INSERT INTO detail_penjualan (id_penjualan, id_barang, qty_detail_penjualan, harga_satuan_detail_penjualan)
+SELECT id_penjualan, 1, 1, 4500.00 FROM penjualan WHERE id_penjualan BETWEEN 46 AND 51;
+INSERT INTO detail_penjualan (id_penjualan, id_barang, qty_detail_penjualan, harga_satuan_detail_penjualan)
+SELECT id_penjualan, 10, 1, 7500.00 FROM penjualan WHERE id_penjualan BETWEEN 64 AND 75;
+INSERT INTO detail_penjualan (id_penjualan, id_barang, qty_detail_penjualan, harga_satuan_detail_penjualan)
+SELECT id_penjualan, 11, 1, 6000.00 FROM penjualan WHERE id_penjualan BETWEEN 67 AND 72;
+INSERT INTO detail_penjualan (id_penjualan, id_barang, qty_detail_penjualan, harga_satuan_detail_penjualan)
+SELECT id_penjualan, 3, 2, 3000.00 FROM penjualan WHERE id_penjualan BETWEEN 73 AND 74;
 INSERT INTO detail_penjualan (id_penjualan, id_barang, qty_detail_penjualan, harga_satuan_detail_penjualan) VALUES
-  (46, 1, 2, 4500.00), (46, 4, 2, 2000.00),
-  (47, 5, 2, 8500.00),
-  (48, 12, 2, 10000.00);
-
-INSERT INTO detail_penjualan (id_penjualan, id_barang, qty_detail_penjualan, harga_satuan_detail_penjualan)
-SELECT id_penjualan, 1, 1, 4500.00 FROM penjualan WHERE id_penjualan BETWEEN 49 AND 60;
-INSERT INTO detail_penjualan (id_penjualan, id_barang, qty_detail_penjualan, harga_satuan_detail_penjualan)
-SELECT id_penjualan, 10, 1, 7500.00 FROM penjualan WHERE id_penjualan BETWEEN 49 AND 60;
-
-INSERT INTO detail_penjualan (id_penjualan, id_barang, qty_detail_penjualan, harga_satuan_detail_penjualan)
-SELECT id_penjualan, 2, 1, 6500.00 FROM penjualan WHERE id_penjualan BETWEEN 61 AND 74;
-INSERT INTO detail_penjualan (id_penjualan, id_barang, qty_detail_penjualan, harga_satuan_detail_penjualan)
-SELECT id_penjualan, 8, 1, 7000.00 FROM penjualan WHERE id_penjualan BETWEEN 61 AND 74;
-INSERT INTO detail_penjualan (id_penjualan, id_barang, qty_detail_penjualan, harga_satuan_detail_penjualan)
-SELECT id_penjualan, 4, 1, 2000.00 FROM penjualan WHERE id_penjualan BETWEEN 61 AND 74;
-
-INSERT INTO detail_penjualan (id_penjualan, id_barang, qty_detail_penjualan, harga_satuan_detail_penjualan) VALUES
-  (75, 1, 1, 4500.00), (75, 8, 2, 7000.00);
-
+  (75, 6, 2, 4000.00), (75, 5, 1, 8500.00);
 -- 8. Data Pembelian Pemasok (melengkapi seluruh 8 tabel Kopma)
 INSERT INTO pembelian (no_faktur_pembelian, tgl_pembelian, id_pemasok, id_petugas, status_pembelian) VALUES
   ('FK-2026-001', '2026-09-01', 1, 4, 'diterima'),
@@ -199,3 +194,4 @@ INSERT INTO pembelian (no_faktur_pembelian, tgl_pembelian, id_pemasok, id_petuga
 INSERT INTO detail_pembelian (id_pembelian, id_barang, qty_detail_pembelian, harga_beli_detail_pembelian) VALUES
   (1, 1, 100, 2800.00),
   (2, 1, 100, 3200.00);
+
