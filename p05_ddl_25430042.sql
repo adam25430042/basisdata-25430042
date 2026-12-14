@@ -1,9 +1,9 @@
--- p05_ddl_25430042.sql
+﻿-- p05_ddl_25430042.sql
 -- DDL proyek Klinik Bunda_AMF (klinik_042). Dapat dijalankan ulang dari basis data kosong.
 -- Kode AB-xx merujuk p02_kebutuhan_data_25430042.md.
 -- AB-12: data kunjungan, resep, dan pembayaran tidak dihapus, sehingga tidak ada
 -- ON DELETE CASCADE: semua kunci tamu memakai aksi bawaan (RESTRICT).
-USE klinik_042;
+-- USE klinik_042; (mengikuti basis data aktif pada sesi)
 
 DROP TABLE IF EXISTS pembayaran;
 DROP TABLE IF EXISTS detail_resep;
@@ -171,3 +171,5 @@ CREATE TABLE pembayaran (
 -- AB-10 (pembatasan akses per peran, dibahas pada modul hak akses),
 -- AB-11 (jumlah dibayar sama dengan total setelah diskon; pembayaran setelah pemeriksaan selesai),
 -- kamus data (tanggal lahir dan tanggal kunjungan tidak boleh di masa depan).
+
+
