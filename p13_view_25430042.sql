@@ -1,4 +1,4 @@
-﻿-- p13_view_25430042.sql | Mahasiswa: Adam Maulana Firmansyah (25430042)
+-- p13_view_25430042.sql | Mahasiswa: Adam Maulana Firmansyah (25430042)
 -- Tugas Mandiri Proyek: Klinik Bunda_AMF (klinik_042) | Modul 13: View per Peran
 USE klinik_042;
 SET SESSION sql_mode = CONCAT(@@sql_mode, ',ONLY_FULL_GROUP_BY');

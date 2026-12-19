@@ -1,4 +1,4 @@
-﻿-- p13_view_kopma_25430042.sql | Mahasiswa: Adam Maulana Firmansyah (25430042)
+-- p13_view_kopma_25430042.sql | Mahasiswa: Adam Maulana Firmansyah (25430042)
 -- Kasus Latihan: Kopma Sejahtera (kopma_042) | Modul 13: View & Peran
 USE kopma_042;
 SET SESSION sql_mode = CONCAT(@@sql_mode, ',ONLY_FULL_GROUP_BY');

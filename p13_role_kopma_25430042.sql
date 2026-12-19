@@ -1,4 +1,4 @@
-﻿-- p13_role_kopma_25430042.sql | Mahasiswa: Adam Maulana Firmansyah (25430042)
+-- p13_role_kopma_25430042.sql | Mahasiswa: Adam Maulana Firmansyah (25430042)
 -- Kasus Latihan: Kopma Sejahtera (kopma_042) | Modul 13: Role & Hak Akses
 -- CATATAN: Jalankan sebagai root; ganti placeholder password sebelum dieksekusi.
 
